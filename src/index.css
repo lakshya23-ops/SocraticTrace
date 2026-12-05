@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #fef08a;
+    background-image:
+      radial-gradient(at 12% 8%, #fef9c3 0%, transparent 48%),
+      radial-gradient(at 88% 92%, #fde68a 0%, transparent 52%);
+    background-attachment: fixed;
+    color: #1c1917;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button,
+  [role="button"] {
+    transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not(:disabled):active {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes click-ring-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes click-halo-fade {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes click-spark-fly {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateX(4px) scaleX(0.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateX(22px) scaleX(1.1);
+    opacity: 0;
+  }
+}
+
+.click-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid rgba(28, 25, 23, 0.72);
+  animation: click-ring-expand 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-halo {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.38);
+  animation: click-halo-fade 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-spark {
+  position: absolute;
+  width: 7px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #b45309;
+  animation: click-spark-fly 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pop-celebrate {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  55% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pop-row {
+  0% {
+    transform: scale(0.97) translateY(3px);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.015) translateY(-1px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes celebration-ring-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(7.5);
+    opacity: 0;
+  }
+}
+
+@keyframes celebration-screen-flash {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  22% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes celebration-particle-pop {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--pop-angle)) translateX(0) scale(0.35);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--pop-angle)) translateX(var(--pop-dist)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-pop-celebrate {
+  animation: pop-celebrate 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-row {
+  animation: pop-row 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.celebration-screen-flash {
+  position: absolute;
+  inset: -5%;
+  animation: celebration-screen-flash 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.celebration-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 3px solid rgba(5, 150, 105, 0.72);
+  animation: celebration-ring-pop 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.celebration-ring-gold {
+  border-color: rgba(217, 119, 6, 0.78);
+}
+
+.celebration-particle {
+  position: absolute;
+  border-radius: 3px;
+  animation: celebration-particle-pop 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sad-emoji-pop {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--sad-rot, 0deg)) scale(0.75);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--sad-rot, 0deg)) scale(1);
+    opacity: 0.65;
+  }
+}
+
+.animate-sad-emoji {
+  animation: sad-emoji-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

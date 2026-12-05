@@ -1,0 +1,8 @@
+{
+  "name": "SocraticTrace — Binary Search Learning Companion",
+  "description": "An AI-powered Socratic learning companion that guides learners through Binary Search with progressive hints, neutral clarifications, and evidence-based understanding summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
